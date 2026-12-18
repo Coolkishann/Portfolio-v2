@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic'
 import { FC, useEffect, useState } from 'react'
 import { FaDownload } from 'react-icons/fa'
 import { useLanguage } from '@/components/language-provider'
+import { portfolioContent } from '@/lib/portfolio-content'
 
 const Document = dynamic(() => import('react-pdf').then((mod) => mod.Document), { ssr: false })
 const Page = dynamic(() => import('react-pdf').then((mod) => mod.Page), { ssr: false })
@@ -15,6 +16,8 @@ export const ResumeSection: FC = () => {
   const [error, setError] = useState<string | null>(null)
   const [windowWidth, setWindowWidth] = useState<number>(800)
   const { t } = useLanguage()
+  const resumeUrl = portfolioContent.hero.resumeUrl || '/resume.pdf'
+  const resumeFilename = portfolioContent.hero.resumeFilename || 'Kishan_vishwakarma_Resume.pdf'
 
   useEffect(() => {
     // PDF worker config
@@ -67,7 +70,7 @@ export const ResumeSection: FC = () => {
                 </div>
               ) : (
                 <Document
-                  file="/resume.pdf"
+                  file={resumeUrl}
                   onLoadError={onDocumentLoadError}
                   className="flex justify-center w-full"
                 >
@@ -84,8 +87,8 @@ export const ResumeSection: FC = () => {
             </div>
             {/* Full-width Grid-Stylish Download Button */}
             <a
-              href="/resume.pdf"
-              download="Ashlok_Chaudhary_SDE.pdf"
+              href={resumeUrl}
+              download={resumeFilename}
               className="w-full border-t border-border flex items-center justify-center gap-2.5 py-4 bg-muted/5 hover:bg-brand-blue/5 font-mono text-xs uppercase tracking-widest text-muted-foreground hover:text-brand-blue transition-all duration-200"
             >
               <FaDownload className="h-3.5 w-3.5" />

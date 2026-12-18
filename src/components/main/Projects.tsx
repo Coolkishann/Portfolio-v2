@@ -56,13 +56,14 @@ const getIconKey = (tag: string): string => {
 
 export const Projects: FC = () => {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(0)
-  const { t } = useLanguage()
+  const { language, t } = useLanguage()
 
   const toggleExpand = (index: number) => {
     setExpandedIndex(expandedIndex === index ? null : index)
   }
 
   const getLocalizedDescription = (title: string, defaultDesc: string) => {
+    if (language === 'en') return defaultDesc
     const key = title.toLowerCase().replace(' pro', '').replace(' ', '')
     if (key in t.projects.taglines) {
       return t.projects.taglines[key as keyof typeof t.projects.taglines]
@@ -71,6 +72,7 @@ export const Projects: FC = () => {
   }
 
   const getLocalizedProjectDetails = (title: string) => {
+    if (language === 'en') return null
     const key = title.toLowerCase().replace(' pro', '').replace(' ', '')
     if (key in t.extra.projects) {
       return t.extra.projects[key as keyof typeof t.extra.projects]
@@ -78,7 +80,8 @@ export const Projects: FC = () => {
     return null
   }
 
-  const premiumProjects = projectsData.slice(0, 4)
+  const featuredProjects = projectsData.filter((p) => p.featured)
+  const premiumProjects = featuredProjects.length > 0 ? featuredProjects : projectsData.slice(0, 4)
 
   return (
     <section id="projects" className="relative w-full bg-background transition-colors">
@@ -247,24 +250,28 @@ export const Projects: FC = () => {
                             </div>
 
                             <div className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-widest shrink-0">
-                              <a
-                                href={project.github}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center gap-1.5 px-3 py-2 border border-border/60 rounded-md hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-all"
-                              >
-                                <FaGithub className="h-3.5 w-3.5" />
-                                <span>{t.extra.projects.labels.code}</span>
-                              </a>
-                              <a
-                                href={project.live}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center gap-1.5 px-3 py-2 border border-border/60 rounded-md hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-all"
-                              >
-                                <FaExternalLinkAlt className="h-3 w-3" />
-                                <span>{t.extra.projects.labels.live}</span>
-                              </a>
+                              {project.github && (
+                                <a
+                                  href={project.github}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="flex items-center gap-1.5 px-3 py-2 border border-border/60 rounded-md hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-all"
+                                >
+                                  <FaGithub className="h-3.5 w-3.5" />
+                                  <span>{t.extra.projects.labels.code}</span>
+                                </a>
+                              )}
+                              {project.live && (
+                                <a
+                                  href={project.live}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="flex items-center gap-1.5 px-3 py-2 border border-border/60 rounded-md hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-all"
+                                >
+                                  <FaExternalLinkAlt className="h-3 w-3" />
+                                  <span>{t.extra.projects.labels.live}</span>
+                                </a>
+                              )}
                             </div>
                           </div>
                         </div>

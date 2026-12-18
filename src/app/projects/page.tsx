@@ -18,8 +18,9 @@ const FRONTEND_PROJECT_KEYWORDS = [
   'novashape',
 ]
 
-const isFrontendProject = (title: string) => {
-  const t = title.toLowerCase()
+const isFrontendProject = (project: Project) => {
+  if (project.category) return project.category === 'frontend'
+  const t = project.title.toLowerCase()
   return FRONTEND_PROJECT_KEYWORDS.some((keyword) => t.includes(keyword))
 }
 const getIconKey = (tag: string): string => {
@@ -103,11 +104,11 @@ function ProjectCard({ project }: { project: Project }) {
               <span className="font-mono text-[10px] text-muted-foreground/50">
                 {project.date}
               </span>
-              <span className={`font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded-full border ${isFrontendProject(project.title)
+              <span className={`font-mono text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded-full border ${isFrontendProject(project)
                 ? 'text-violet-400/80 border-violet-500/20 bg-violet-500/5'
                 : 'text-emerald-400/80 border-emerald-500/20 bg-emerald-500/5'
                 }`}>
-                {isFrontendProject(project.title) ? 'Frontend' : 'Full Stack'}
+                {isFrontendProject(project) ? 'Frontend' : 'Full Stack'}
               </span>
             </div>
             <p className="text-[11px] text-muted-foreground/70 mt-2 leading-relaxed line-clamp-3 sm:line-clamp-none">
@@ -187,24 +188,28 @@ function ProjectCard({ project }: { project: Project }) {
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-1.5 border border-border/50 rounded-md font-mono text-[10px] uppercase tracking-widest text-muted-foreground hover:bg-muted/40 hover:text-foreground hover:border-brand-blue/30 transition-all"
-              >
-                <FaGithub className="h-3.5 w-3.5" />
-                <span>Code</span>
-              </a>
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-1.5 border border-border/50 rounded-md font-mono text-[10px] uppercase tracking-widest text-muted-foreground hover:bg-muted/40 hover:text-foreground hover:border-brand-blue/30 transition-all"
-              >
-                <FaExternalLinkAlt className="h-3 w-3" />
-                <span>Live</span>
-              </a>
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 border border-border/50 rounded-md font-mono text-[10px] uppercase tracking-widest text-muted-foreground hover:bg-muted/40 hover:text-foreground hover:border-brand-blue/30 transition-all"
+                >
+                  <FaGithub className="h-3.5 w-3.5" />
+                  <span>Code</span>
+                </a>
+              )}
+              {project.live && (
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 border border-border/50 rounded-md font-mono text-[10px] uppercase tracking-widest text-muted-foreground hover:bg-muted/40 hover:text-foreground hover:border-brand-blue/30 transition-all"
+                >
+                  <FaExternalLinkAlt className="h-3 w-3" />
+                  <span>Live</span>
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -219,15 +224,15 @@ export default function ProjectsPage() {
 
   const filteredProjects = projectsData.filter((p) => {
     if (filter === 'all') return true
-    if (filter === 'frontend') return isFrontendProject(p.title)
-    if (filter === 'fullstack') return !isFrontendProject(p.title)
+    if (filter === 'frontend') return isFrontendProject(p)
+    if (filter === 'fullstack') return !isFrontendProject(p)
     return true
   })
 
   const filters: { key: FilterType; label: string; count: number }[] = [
     { key: 'all', label: 'All', count: projectsData.length },
-    { key: 'fullstack', label: 'Full Stack', count: projectsData.filter(p => !isFrontendProject(p.title)).length },
-    { key: 'frontend', label: 'Frontend', count: projectsData.filter(p => isFrontendProject(p.title)).length },
+    { key: 'fullstack', label: 'Full Stack', count: projectsData.filter(p => !isFrontendProject(p)).length },
+    { key: 'frontend', label: 'Frontend', count: projectsData.filter(p => isFrontendProject(p)).length },
   ]
 
   return (

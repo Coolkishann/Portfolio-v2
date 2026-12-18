@@ -7,6 +7,7 @@ import { FaFileDownload } from 'react-icons/fa'
 import { ArrowDown, BadgeCheck } from 'lucide-react'
 import { useSound } from '@/components/sound-provider'
 import { useLanguage } from '@/components/language-provider'
+import { portfolioContent } from '@/lib/portfolio-content'
 
 const tickerItems = [
   { name: 'ts', icon: 'typescript' },
@@ -23,7 +24,11 @@ const tickerItems = [
 export const Hero: FC = () => {
   const [lightsOn, setLightsOn] = useState(true)
   const { playSwitchClick } = useSound()
-  const { t } = useLanguage()
+  const { language, t } = useLanguage()
+  const hero = language === 'en' ? portfolioContent.hero : t.hero
+  const avatarSrc = portfolioContent.hero.avatar || '/kishan.jpg'
+  const resumeUrl = portfolioContent.hero.resumeUrl || '/resume.pdf'
+  const resumeFilename = portfolioContent.hero.resumeFilename || 'Kishan_vishwakarma_Resume.pdf'
 
   const handlePowerToggle = () => {
     const nextState = !lightsOn
@@ -222,14 +227,23 @@ export const Hero: FC = () => {
                         : "border-border"
                       }`}
                   >
-                    <Image
-                      src="/kishan.jpg"
-                      alt="Kishan Vishwakarma Profile Photo"
-                      width={80}
-                      height={80}
-                      className="object-cover size-full scale-105"
-                      priority
-                    />
+                    {avatarSrc.startsWith('http') ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={avatarSrc}
+                        alt={`${hero.name} Profile Photo`}
+                        className="object-cover size-full scale-105"
+                      />
+                    ) : (
+                      <Image
+                        src={avatarSrc}
+                        alt={`${hero.name} Profile Photo`}
+                        width={80}
+                        height={80}
+                        className="object-cover size-full scale-105"
+                        priority
+                      />
+                    )}
                   </div>
                 </div>
 
@@ -243,7 +257,7 @@ export const Hero: FC = () => {
                     />
                   </button>
                   <span className="text-[10px] font-mono tracking-wider text-muted-foreground uppercase">
-                    {lightsOn ? t.hero.powerOn : t.hero.powerOff}
+                    {lightsOn ? hero.powerOn : hero.powerOff}
                   </span>
                 </div>
               </div>
@@ -252,20 +266,20 @@ export const Hero: FC = () => {
               <div className="space-y-2">
                 <div className="flex items-center gap-3">
                   <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight">
-                    {t.hero.name}
+                    {hero.name}
                   </h1>
                   <span title="Verified" className="shrink-0 inline-flex">
                     <BadgeCheck className="h-5 w-5 sm:h-6 sm:w-6 fill-brand-blue text-background" strokeWidth={2.5} />
                   </span>
                 </div>
                 <h2 className="text-lg sm:text-xl font-mono text-muted-foreground tracking-wide">
-                  {t.hero.title}
+                  {hero.title}
                 </h2>
               </div>
 
               {/* Description bio */}
               <p className="text-muted-foreground text-sm sm:text-base leading-relaxed w-full text-justify">
-                {t.hero.description}
+                {hero.description}
               </p>
 
               {/* CTAs */}
@@ -274,16 +288,16 @@ export const Hero: FC = () => {
                   onClick={handleConnectClick}
                   className="px-6 py-2.5 rounded-full font-mono text-xs uppercase tracking-widest bg-foreground text-background hover:bg-foreground/90 shadow-md shadow-black/10 hover:shadow-lg hover:shadow-black/20 transition-all duration-300 flex items-center gap-2 font-semibold cursor-pointer"
                 >
-                  <span>{t.hero.ctaTouch}</span>
+                  <span>{hero.ctaTouch}</span>
                   <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
                 </button>
                 <a
-                  href="/resume.pdf"
-                  download="Kishan_vishwakarma_Resume.pdf"
+                  href={resumeUrl}
+                  download={resumeFilename}
                   className="px-6 py-2.5 rounded-full font-mono text-xs uppercase tracking-widest border border-border hover:border-foreground/45 text-foreground hover:bg-muted/20 transition-all duration-300 flex items-center gap-2 font-semibold"
                 >
                   <FaFileDownload />
-                  <span>{t.hero.ctaResume}</span>
+                  <span>{hero.ctaResume}</span>
                 </a>
               </div>
             </motion.div>

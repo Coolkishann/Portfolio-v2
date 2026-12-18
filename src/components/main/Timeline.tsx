@@ -65,13 +65,14 @@ const getIconKey = (tag: string): string => {
 
 export const Timeline: FC = () => {
   const [expandedId, setExpandedId] = useState<number | null>(0) // Expand first (current) by default
-  const { t } = useLanguage()
+  const { language, t } = useLanguage()
 
   const toggleExpand = (id: number) => {
     setExpandedId(expandedId === id ? null : id)
   }
 
   const getLocalizedExperience = (company: string) => {
+    if (language === 'en') return null
     const key = company.toLowerCase().replace(' hr services', '').replace(' ', '')
     if (key in t.extra.experience) {
       return t.extra.experience[key as keyof typeof t.extra.experience]
@@ -116,17 +117,26 @@ export const Timeline: FC = () => {
                   >
                     <div className="flex items-start gap-4">
                       {(() => {
-                        const companyLogo = getCompanyLogo(exp.company)
+                        const companyLogo = exp.logo || getCompanyLogo(exp.company)
                         return (
                           <div className="size-10 border border-border rounded-md bg-white flex items-center justify-center shrink-0 mt-0.5 overflow-hidden">
                             {companyLogo ? (
-                              <Image
-                                src={companyLogo}
-                                alt={exp.company}
-                                width={40}
-                                height={40}
-                                className="size-full object-contain p-1"
-                              />
+                              companyLogo.startsWith('http') ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img
+                                  src={companyLogo}
+                                  alt={exp.company}
+                                  className="size-full object-contain p-1"
+                                />
+                              ) : (
+                                <Image
+                                  src={companyLogo}
+                                  alt={exp.company}
+                                  width={40}
+                                  height={40}
+                                  className="size-full object-contain p-1"
+                                />
+                              )
                             ) : (
                               <Briefcase className="h-4 w-4 text-muted-foreground" />
                             )}

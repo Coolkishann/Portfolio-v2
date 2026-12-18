@@ -1,10 +1,20 @@
 'use client'
 
 import { FC, useEffect, useState } from 'react'
-import { FaLinkedin, FaInstagram, FaGithub } from 'react-icons/fa'
+import { FaLinkedin, FaInstagram, FaGithub, FaTwitter, FaGlobe } from 'react-icons/fa'
 import { Heart, ChevronUp } from 'lucide-react'
 
 import { useLanguage } from '@/components/language-provider'
+import { portfolioContent } from '@/lib/portfolio-content'
+
+const getSocialIcon = (name: string) => {
+  const key = name.toLowerCase().trim()
+  if (key.includes('github')) return <FaGithub className="w-3.5 h-3.5" />
+  if (key.includes('linkedin')) return <FaLinkedin className="w-3.5 h-3.5" />
+  if (key.includes('instagram')) return <FaInstagram className="w-3.5 h-3.5" />
+  if (key.includes('twitter') || key === 'x') return <FaTwitter className="w-3.5 h-3.5" />
+  return <FaGlobe className="w-3.5 h-3.5" />
+}
 
 export const Footer: FC = () => {
   const [visitorCount, setVisitorCount] = useState<number>(0)
@@ -30,23 +40,11 @@ export const Footer: FC = () => {
     setVisitorCount(count)
   }, [])
 
-  const socialLinks = [
-    {
-      href: 'https://github.com/Coolkishann',
-      icon: <FaGithub className="w-3.5 h-3.5" />,
-      label: 'GitHub',
-    },
-    {
-      href: 'https://www.linkedin.com/in/kishanvishwakarma1406',
-      icon: <FaLinkedin className="w-3.5 h-3.5" />,
-      label: 'LinkedIn',
-    },
-    {
-      href: 'https://www.instagram.com/__kishxnnn/',
-      icon: <FaInstagram className="w-3.5 h-3.5" />,
-      label: 'Instagram',
-    },
-  ]
+  const socialLinks = portfolioContent.socialLinks.map((link) => ({
+    href: link.href,
+    icon: getSocialIcon(link.name),
+    label: link.label || link.name,
+  }))
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -133,7 +131,7 @@ export const Footer: FC = () => {
 
           {/* Bottom Row */}
           <div className="px-6 py-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[11px] text-muted-foreground/50 font-mono tracking-wide">
-            <span>© {new Date().getFullYear()} {t.hero.name}</span>
+            <span>© {new Date().getFullYear()} {language === 'en' ? portfolioContent.hero.name : t.hero.name}</span>
             <span className="text-border">·</span>
             <span className="flex items-center gap-1">
               {{

@@ -5,6 +5,7 @@ import { FC, FormEvent, useState } from 'react'
 import toast from 'react-hot-toast'
 import { useSound } from '@/components/sound-provider'
 import { useLanguage } from '@/components/language-provider'
+import { portfolioContent } from '@/lib/portfolio-content'
 
 interface FormData {
   name: string
@@ -24,6 +25,9 @@ export const ContactUs: FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const { playKeystroke } = useSound()
   const { language, t } = useLanguage()
+  const contactData = portfolioContent.contact
+  const contactHeading = language === 'en' ? contactData.heading : t.contact.heading
+  const contactSubtitle = language === 'en' ? contactData.subtitle : t.contact.subtitle
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     if (e.key === ' ') {
@@ -94,10 +98,10 @@ export const ContactUs: FC = () => {
               {/* Header */}
               <div>
                 <h3 className="text-2xl font-semibold tracking-tight text-foreground mb-3 whitespace-pre-line">
-                  {t.contact.heading}
+                  {contactHeading}
                 </h3>
                 <p className="text-[13px] text-muted-foreground/70 leading-relaxed">
-                  {t.contact.subtitle}
+                  {contactSubtitle}
                 </p>
               </div>
 
@@ -105,19 +109,19 @@ export const ContactUs: FC = () => {
               <div className="space-y-4">
                 {/* Email */}
                 <a
-                  href="mailto:kishanvishwakarma6414@gmail.com"
+                  href={`mailto:${contactData.email}`}
                   className="group flex items-start gap-3 hover:translate-x-0.5 transition-transform duration-200"
                 >
                   <div className="shrink-0 mt-0.5 text-foreground">
                     <Mail className="h-4 w-4" />
                   </div>
                   <div>
-                    <span className="block text-sm font-medium text-foreground/90 group-hover:text-brand-blue transition-colors">
-                      kishanvishwakarma6414@gmail.com
+                    <span className="block text-sm font-medium text-foreground/90 group-hover:text-brand-blue transition-colors break-all">
+                      {contactData.email}
                     </span>
                     <span className="block text-[11px] text-muted-foreground/70 mt-0.5">
                       {{
-                        en: 'Preferred for project inquiries',
+                        en: contactData.emailNote,
                         hi: 'परियोजना पूछताछ के लिए पसंदीदा',
                         ja: 'プロジェクトに関するお問い合わせはこちら'
                       }[language]}
@@ -127,7 +131,7 @@ export const ContactUs: FC = () => {
 
                 {/* Phone */}
                 <a
-                  href="tel:+918530209965"
+                  href={`tel:${contactData.phone.replace(/\s+/g, '')}`}
                   className="group flex items-start gap-3 hover:translate-x-0.5 transition-transform duration-200"
                 >
                   <div className="shrink-0 mt-0.5 text-foreground">
@@ -135,11 +139,11 @@ export const ContactUs: FC = () => {
                   </div>
                   <div>
                     <span className="block text-sm font-medium text-foreground/90 group-hover:text-brand-blue transition-colors">
-                      +91 85302 09965
+                      {contactData.phone}
                     </span>
                     <span className="block text-[11px] text-muted-foreground/70 mt-0.5">
                       {{
-                        en: 'Available Mon–Sat, 10am–7pm IST',
+                        en: contactData.phoneNote,
                         hi: 'उपलब्ध: सोम-शनि, सुबह 10 से शाम 7 बजे IST',
                         ja: '対応時間: 月〜土、10:00〜19:00（日本時間）'
                       }[language]}
@@ -154,11 +158,11 @@ export const ContactUs: FC = () => {
                   </div>
                   <div>
                     <span className="block text-sm font-medium text-foreground/90">
-                      Mumbai, India
+                      {contactData.location}
                     </span>
                     <span className="block text-[11px] text-muted-foreground/70 mt-0.5">
                       {{
-                        en: 'Open to remote & hybrid roles',
+                        en: contactData.locationNote,
                         hi: 'रिमोट और हाइब्रिड भूमिकाओं के लिए तैयार',
                         ja: 'リモートおよびハイブリッド勤務可能'
                       }[language]}
@@ -168,19 +172,21 @@ export const ContactUs: FC = () => {
               </div>
 
               {/* Availability */}
-              <div className="flex items-center gap-2.5 text-[11px] text-muted-foreground/80">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
-                </span>
-                <span>
-                  {{
-                    en: 'Currently available for new opportunities',
-                    hi: 'नए अवसरों के लिए वर्तमान में उपलब्ध',
-                    ja: '現在、新しい案件のご相談を受け付けております'
-                  }[language]}
-                </span>
-              </div>
+              {contactData.available && (
+                <div className="flex items-center gap-2.5 text-[11px] text-muted-foreground/80">
+                  <span className="relative flex h-1.5 w-1.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                  </span>
+                  <span>
+                    {{
+                      en: contactData.availabilityText,
+                      hi: 'नए अवसरों के लिए वर्तमान में उपलब्ध',
+                      ja: '現在、新しい案件のご相談を受け付けております'
+                    }[language]}
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Right Side: Form */}

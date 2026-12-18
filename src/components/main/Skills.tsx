@@ -4,16 +4,13 @@ import { motion } from 'framer-motion'
 import { FC } from 'react'
 
 import { useLanguage } from '@/components/language-provider'
+import { portfolioContent } from '@/lib/portfolio-content'
 
-const SKILLS_LIST =
-  'js,ts,python,react,nextjs,nodejs,express,graphql,postgres,mongodb,redis,mysql,gcp,cloudflare,docker,git,githubactions,bash,postman'
-
-// Curated core stack on mobile (24 = 3 rows of 8) so each icon renders larger
-const SKILLS_LIST_MOBILE =
-  'js,ts,python,react,nextjs,nodejs,express,graphql,postgres,mongodb,redis,mysql,gcp,cloudflare,docker,git,githubactions,bash,postman'
+const SKILLS_LIST = portfolioContent.techStack.join(',')
+const SKILLS_LIST_MOBILE = SKILLS_LIST
 
 const SKILLICONS_URL_MOBILE = `https://skillicons.dev/icons?i=${SKILLS_LIST_MOBILE}&perline=8`
-const SKILLICONS_URL_DESKTOP = `https://skillicons.dev/icons?i=${SKILLS_LIST}&perline=19`
+const SKILLICONS_URL_DESKTOP = `https://skillicons.dev/icons?i=${SKILLS_LIST}&perline=${Math.max(portfolioContent.techStack.length, 1)}`
 
 export const Skills: FC = () => {
   const { t } = useLanguage()
