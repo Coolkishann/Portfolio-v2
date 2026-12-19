@@ -359,6 +359,49 @@
   ],
   "projects": [
     {
+      "title": "LingoFloat - Typing Assistant ",
+      "image": "/apple-touch-icon.png",
+      "description": "Better English, right inside the app you are typing in.",
+      "date": "12.2026",
+      "problem": "Many people struggle to express their thoughts in clear, grammatically correct English, especially when writing messages or professional communication.",
+      "approach": "LingoFloat provides an AI-powered floating assistant that improves, rewrites, and translates text instantly without switching apps, helping users communicate confidently.",
+      "infra": "Kotlin • Jetpack Compose • Node.js • Groq API • Github Action",
+      "challenge": "",
+      "outcome": "",
+      "github": "https://github.com/Coolkishann/LingoWebsite",
+      "live": "https://lingofloat.vercel.app/",
+      "tags": [
+        "Kotlin",
+        "node",
+        "gemini"
+      ],
+      "category": "fullstack",
+      "featured": true
+    },
+    {
+      "title": "Paper Plane - Job scraper and auto applier",
+      "image": "/paperplane-icon.png",
+      "description": "At its core, Paperplane is built for one focused job hunt. It reads each company and posting, verifies every MX record, and sends plain-text outreach 30 seconds apart — without manual copy-pasting.",
+      "date": "12.2026",
+      "problem": "I built Paperplane because I was tired of writing the same three paragraphs by hand, forty times a week. It's a single-user tool — no team bloat, just the exact pipeline I use to apply.",
+      "approach": "",
+      "infra": "",
+      "challenge": "",
+      "outcome": "",
+      "github": "https://github.com/Coolkishann/jobspilot",
+      "live": "https://paperplane-orpin.vercel.app/",
+      "tags": [
+        "Tailwind",
+        "Nodejs",
+        "Postgres",
+        "react",
+        "prism",
+        "gemini"
+      ],
+      "category": "fullstack",
+      "featured": true
+    },
+    {
       "title": "Distributed URL Shortener",
       "image": "/url.png",
       "description": "A scalable load-balanced URL shortener built with microservices architecture, Redis caching, and PostgreSQL for high performance and reliability.",
