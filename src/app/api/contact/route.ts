@@ -57,9 +57,9 @@ export async function POST(req: Request) {
     }
 
     const resend = new Resend(process.env.RESEND_API_KEY)
-    
+
     const { error } = await resend.emails.send({
-      from: `Contact Form <no-reply@ashlok.dev>`,
+      from: `Contact Form <onboarding@resend.dev>`,
       to: ['kishanvishwakarma6414@gmail.com'],
       replyTo: email,
       subject: sanitizedSubject,
@@ -73,7 +73,7 @@ export async function POST(req: Request) {
     ${sanitizedMessage.replace(/\n/g, '<br />')}
   </blockquote>
   <hr />
-  <p style="font-size: 0.85rem; color: #666;">Sent via portfolio contact form on ashlok.dev</p>
+  <p style="font-size: 0.85rem; color: #666;">Sent via portfolio contact form on unsignedcoder.vercel.app</p>
 `,
     })
 
