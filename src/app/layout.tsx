@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://ashlok.dev'),
+  metadataBase: new URL('https://unsignedcoder.vercel.app'),
   title: 'Kishan Vishwakarma - SDE',
   description:
     'Personal portfolio of Kishan Vishwakarma, a Software Development Engineer building scalable, reliable, production-grade systems and applications.',
@@ -39,13 +39,13 @@ export const metadata: Metadata = {
   authors: [{ name: 'Kishan Vishwakarma', url: 'https://github.com/coolkishann' }],
   creator: 'Kishan Vishwakarma',
   alternates: {
-    canonical: 'https://ashlok.dev',
+    canonical: 'https://unsignedcoder.vercel.app',
   },
   manifest: '/manifest.webmanifest',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://ashlok.dev',
+    url: 'https://unsignedcoder.vercel.app',
     title: 'Kishan Vishwakarma — Software Development Engineer',
     description:
       'Software Development Engineer building scalable systems, robust applications, and the tooling that keeps them running.',
@@ -84,14 +84,14 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Kishan Vishwakarma',
-  url: 'https://ashlok.dev',
+  url: 'https://unsignedcoder.vercel.app',
   jobTitle: 'Software Development Engineer',
   sameAs: [
     'https://github.com/coolkishann',
     'https://www.linkedin.com/in/kishanvishwakarma1406/',
     'https://x.com/ashlok2003',
   ],
-  image: 'https://ashlok.dev/kishan.jpg',
+  image: 'https://unsignedcoder.vercel.app/kishan.jpg',
   description:
     'Software Development Engineer building scalable, reliable, production-grade systems and applications.',
 }

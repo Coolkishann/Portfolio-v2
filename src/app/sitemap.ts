@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://ashlok.dev'
+  const baseUrl = 'https://unsignedcoder.vercel.app'
 
   return [
     {

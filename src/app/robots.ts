@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/', '/admin'],
       },
     ],
-    sitemap: 'https://ashlok.dev/sitemap.xml',
+    sitemap: 'https://unsignedcoder.vercel.app/sitemap.xml',
   }
 }

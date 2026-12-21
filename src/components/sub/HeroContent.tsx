@@ -83,7 +83,7 @@ const HeroContent: FC = () => {
           variant="dark"
           className="flex items-center gap-2 shadow outline"
           aria-label="github"
-          href="https://github.com/Ashlok2003"
+          href="http://github.com/coolkishann/portfolio-v2"
         >
           <FaGithub className="mr-1" />
           <span>GitHub</span>

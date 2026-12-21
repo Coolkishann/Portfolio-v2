@@ -237,7 +237,7 @@ export const NavbarLogo = ({ isScrolled }: { isScrolled: boolean }) => {
       aria-label="Navigate to About section"
     >
       <Image
-        src="/ashlok.jpg"
+        src="/.jpg"
         alt="Kishan Vishwakarma"
         width={32}
         height={32}

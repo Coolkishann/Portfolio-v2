@@ -278,7 +278,7 @@ export function Navbar() {
 
                   {/* GitHub Link */}
                   <a
-                    href="https://github.com/Ashlok2003/portfolio"
+                    href="https://github.com/coolkishann/portfolio-v2"
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => playKeystroke('standard')}

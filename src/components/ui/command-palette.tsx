@@ -177,22 +177,22 @@ export const CommandPalette: FC = () => {
     {
       id: 'social-github',
       title: 'GitHub',
-      subtitle: 'github.com/Ashlok2003',
+      subtitle: 'github.com/coolkishann',
       category: 'socials',
       icon: <Github className="h-4 w-4" />,
       action: () => {
-        window.open('https://github.com/Ashlok2003', '_blank')
+        window.open('https://github.com/coolkishann', '_blank')
         setIsOpen(false)
       },
     },
     {
       id: 'social-linkedin',
       title: 'LinkedIn',
-      subtitle: 'linkedin.com/in/ashlok2003',
+      subtitle: 'linkedin.com/in/kishanvishwakarma1406',
       category: 'socials',
       icon: <Linkedin className="h-4 w-4" />,
       action: () => {
-        window.open('https://www.linkedin.com/in/ashlok2003/', '_blank')
+        window.open('https://www.linkedin.com/in/kishanvishwakarma1406', '_blank')
         setIsOpen(false)
       },
     },
@@ -329,19 +329,17 @@ export const CommandPalette: FC = () => {
                           cmd.action()
                         }}
                         onMouseEnter={() => setSelectedIndex(idx)}
-                        className={`px-2.5 py-2.5 flex items-center justify-between rounded-lg cursor-pointer transition-colors duration-100 ${
-                          isSelected
-                            ? 'bg-brand-blue/10 text-foreground'
-                            : 'text-muted-foreground hover:bg-muted/40'
-                        }`}
+                        className={`px-2.5 py-2.5 flex items-center justify-between rounded-lg cursor-pointer transition-colors duration-100 ${isSelected
+                          ? 'bg-brand-blue/10 text-foreground'
+                          : 'text-muted-foreground hover:bg-muted/40'
+                          }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <span
-                            className={`flex items-center justify-center h-8 w-8 rounded-md border shrink-0 transition-colors ${
-                              isSelected
-                                ? 'border-brand-blue/30 bg-brand-blue/10 text-brand-blue'
-                                : 'border-border/60 bg-muted/30 text-muted-foreground'
-                            }`}
+                            className={`flex items-center justify-center h-8 w-8 rounded-md border shrink-0 transition-colors ${isSelected
+                              ? 'border-brand-blue/30 bg-brand-blue/10 text-brand-blue'
+                              : 'border-border/60 bg-muted/30 text-muted-foreground'
+                              }`}
                           >
                             {cmd.icon}
                           </span>
@@ -386,7 +384,7 @@ export const CommandPalette: FC = () => {
                   select
                 </span>
               </div>
-              <span className="font-medium text-muted-foreground/60">ashlok.dev</span>
+              <span className="font-medium text-muted-foreground/60">unsignedcoder.vercel.app</span>
             </div>
           </motion.div>
         </div>
